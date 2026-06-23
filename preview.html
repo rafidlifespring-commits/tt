@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কি লিখতে পারোনা?</title>
+<meta name="description" content="বাংলা কন্টেন্ট ব্রাউজার: জীবন, স্বাস্থ্য ও মানসিকতা বিষয়ক লেখা।">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css.min.css">
+<style>
+body{font-family:'Noto Sans Bengali',sans-serif;background:#0C0B09;color:#F0EBE3;margin:0}*{box-sizing:border-box}::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#2A2925;border-radius:3px}
+.bl{position:fixed;border-radius:50%;filter:blur(120px);opacity:.18;pointer-events:none;z-index:0}
+.b1{width:380px;height:380px;background:radial-gradient(circle,#D4A04A,transparent 70%);top:-70px;right:-50px;animation:f1 18s ease-in-out infinite}
+.b2{width:300px;height:300px;background:radial-gradient(circle,#FF8C42,transparent 70%);bottom:-50px;left:-50px;animation:f2 22s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px) scale(1.05)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px) scale(1.04)}}
+.h{padding:48px 20px 14px;text-align:center;z-index:1;position:relative}
+.h h1{font-family:'Space Grotesk','Noto Sans Bengali',sans-serif;font-size:clamp(1.7rem,5vw,3.8rem);font-weight:700;letter-spacing:-1px;margin:0}
+.h h1 em{color:#D4A04A;font-style:normal}.h p{color:#7A756B;margin:5px 0 0;font-size:clamp(.8rem,2vw,1.1rem)}.h .ln{width:38px;height:3px;background:#D4A04A;margin:14px auto 0;border-radius:2px}
+.sw{max-width:380px;margin:16px auto 0;position:relative;z-index:2}
+.sw i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#7A756B;font-size:12px}
+.sw input{width:100%;padding:10px 12px 10px 36px;background:#13120F;border:1px solid #2A2925;border-radius:10px;color:#F0EBE3;font-family:inherit;font-size:13px;outline:none}
+.sw input:focus{border-color:#D4A04A;box-shadow:0 0 0 3px rgba(212,160,74,.1)}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px auto 0;max-width:520px;padding:0 12px;z-index:1;position:relative}
+.fb{padding:4px 13px;border-radius:100px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid #2A2925;background:0;color:#7A756B;font-family:inherit;white-space:nowrap;transition:all .25s}
+.fb.on{background:#D4A04A;border-color:#D4A04A;color:#0C0B09;font-weight:600}
+.fb:hover:not(.on){border-color:#7A756B;color:#C8C2B8}
+.pi{text-align:center;margin-top:10px;font-size:10px;color:#7A756B;min-height:14px;z-index:1;position:relative}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;max-width:1100px;margin:14px auto 0;padding:0 14px;z-index:1;position:relative}
+@media(max-width:660px){.g{grid-template-columns:1fr;padding:0 10px}}
+.c{background:#191815;border:1px solid #2A2925;border-radius:13px;padding:16px;cursor:pointer;transition:all .3s;opacity:0;transform:translateY(12px);position:relative;overflow:hidden}
+.c.s{opacity:1;transform:translateY(0)}
+.c::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--co,#D4A04A);opacity:0;transition:opacity .25s}
+.c:hover{border-color:var(--co,#D4A04A);background:#222119;transform:translateY(-2px)}.c:hover::before{opacity:1}
+.tg{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:600;padding:2px 6px;border-radius:100px;margin-bottom:8px;text-transform:uppercase}
+.tg-l{background:rgba(107,203,119,.1);color:#6BCB77}.tg-h{background:rgba(78,205,196,.1);color:#4ECDC4}.tg-m{background:rgba(255,140,66,.1);color:#FF8C42}
+.ct{font-size:14px;font-weight:700;line-height:1.5;margin-bottom:5px;transition:color .25s}.c:hover .ct{color:var(--co,#D4A04A)}
+.cx{font-size:11.5px;line-height:1.7;color:#7A756B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cm{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #2A2925;font-size:9px;color:#7A756B}
+.cr{margin-left:auto;font-size:8px;color:#D4A04A;opacity:.5}
+.ra{text-align:center;padding:22px 20px 45px;z-index:1;position:relative}
+.rb{padding:10px 28px;background:0;border:2px solid #D4A04A;color:#D4A04A;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .25s;position:relative;overflow:hidden}
+.rb::before{content:'';position:absolute;inset:0;background:#D4A04A;transform:translateX(-100%);transition:transform .25s;z-index:0}.rb:hover::before{transform:translateX(0)}.rb:hover{color:#0C0B09}
+.rb span,.rb i{position:relative;z-index:1}.rb.ld i{animation:sp .6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.nr{text-align:center;padding:30px;color:#7A756B;font-size:12px;display:none}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:10px;opacity:0;pointer-events:none;transition:opacity .25s}
+.mo.o{opacity:1;pointer-events:all}
+.md{background:#13120F;border:1px solid #2A2925;border-radius:14px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:22px;position:relative;transform:translateY(18px);transition:transform .3s}
+.mo.o .md{transform:translateY(0)}
+.md button{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #2A2925;background:#191815;color:#7A756B;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px}
+.md button:hover{border-color:#D4A04A;color:#D4A04A}
+.md .mt{font-size:clamp(15px,3vw,19px);font-weight:800;line-height:1.5;margin-bottom:12px}
+.md .mb{font-size:14px;line-height:1.95;color:#C8C2B8}.md .mb p{margin-bottom:13px}
+.md .mr{margin-top:14px;padding:11px;background:rgba(212,160,74,.08);border-left:3px solid #D4A04A;border-radius:0 8px 8px 0;font-size:10px;color:#ECC06E;line-height:1.6}
+.md .mr b{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.5px;opacity:.6;margin-bottom:2px}
+.tst{position:fixed;bottom:18px;right:18px;background:#191815;border:1px solid #2A2925;color:#F0EBE3;padding:8px 14px;border-radius:8px;font-size:11px;font-family:inherit;z-index:3000;transform:translateY(8px);opacity:0;transition:all .25s;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+.tst.s{transform:translateY(0);opacity:1}
+.sb{position:fixed;bottom:18px;left:18px;width:32px;height:32px;border-radius:50%;background:#191815;border:1px solid #2A2925;color:#7A756B;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;z-index:100;opacity:0;transition:all .25s;pointer-events:none}
+.sb.v{opacity:1;pointer-events:all}.sb:hover{border-color:#D4A04A;color:#D4A04A}
+.sp{position:fixed;top:0;right:-340px;width:310px;max-width:86vw;height:100vh;background:#13120F;border-left:1px solid #2A2925;z-index:2000;padding:18px 14px;transition:right .3s;overflow-y:auto}
+.sp.o{right:0}
+.sp .so{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1999;opacity:0;pointer-events:none;transition:opacity .25s}.sp .so.o{opacity:1;pointer-events:all}
+.sp h2{font-size:15px;font-weight:700;margin:0 0 2px}
+.sp .ds{font-size:10px;color:#7A756B;margin-bottom:14px;line-height:1.5}
+.sp label{font-size:9px;font-weight:600;color:#C8C2B8;display:block;margin-bottom:3px}
+.sp select,.sp input{width:100%;padding:8px 9px;background:#191815;border:1px solid #2A2925;border-radius:7px;color:#F0EBE3;font-family:inherit;font-size:11px;outline:none;margin-bottom:10px;appearance:none}
+.sp select:focus,.sp input:focus{border-color:#D4A04A}
+.sp .sv{width:100%;padding:9px;background:#D4A04A;border:0;border-radius:7px;color:#0C0B09;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.sp .cl{margin-top:5px;width:100%;padding:6px;background:0;border:1px solid #2A2925;border-radius:7px;color:#7A756B;font-family:inherit;font-size:10px;cursor:pointer}
+.sp .st{margin-top:6px;padding:6px;border-radius:5px;font-size:9px;text-align:center;display:none}
+.sp .st.ok{display:block;background:rgba(107,203,119,.1);color:#6BCB77;border:1px solid rgba(107,203,119,.2)}
+.sp .st.no{display:block;background:rgba(255,140,66,.1);color:#FF8C42;border:1px solid rgba(255,140,66,.2)}
+.gn{position:fixed;top:10px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid #2A2925;background:#13120F;color:#7A756B;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:10;transition:all .25s}
+.gn:hover{border-color:#D4A04A;color:#D4A04A}.gn.on{border-color:#6BCB77;color:#6BCB77}
+.sp .xb{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:1px solid #2A2925;background:#191815;color:#7A756B;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px}
+footer{text-align:center;padding:18px;color:#7A756B;font-size:9px;border-top:1px solid #2A2925;z-index:1;position:relative}
+footer b{font-family:'Space Grotesk',sans-serif;color:#D4A04A;font-size:11px}
+</style>
+</head>
+<body>
+<button class="gn" id="gn"><i class="fas fa-gear"></i></button>
+<header class="h">
+<h1><em>কি</em> লিখতে পারোনা?</h1>
+<p>আসো কন্টেন্ট দেই</p>
+<div class="ln"></div>
+<div class="sw"><input type="text" id="si" placeholder="কন্টেন্ট খুঁজো..."><i class="fas fa-search"></i></div>
+<nav class="fl">
+<button class="fb on" data-f="all">সব</button>
+<button class="fb" data-f="life"><i class="fas fa-leaf" style="color:#6BCB77;font-size:8px"></i> জীবন</button>
+<button class="fb" data-f="health"><i class="fas fa-heart-pulse" style="color:#4ECDC4;font-size:8px"></i> স্বাস্থ্য</button>
+<button class="fb" data-f="mental"><i class="fas fa-brain" style="color:#FF8C42;font-size:8px"></i> মানসিকতা</button>
+</nav>
+</header>
+<div class="pi" id="pi"></div>
+<main>
+<div class="g" id="g"></div>
+<div class="nr" id="nr">কিছু পাওয়া যায়নি</div>
+<div class="ra"><button class="rb" id="rb"><i class="fas fa-arrows-rotate"></i><span>নতুন কন্টেন্ট দেখো</span></button></div>
+</main>
+<footer><b>কি লিখতে পারোনা?</b><br>আসো কন্টেন্ট দেই &copy; 2025</footer>
+<div class="sp" id="sp"><div class="so" id="so"></div><button class="xb" id="xb"><i class="fas fa-xmark"></i></button>
+<h2>AI সেটিংস</h2><p class="ds">API কী দিলে রিফ্রেশে AI নতুন কন্টেন্ট জেনারেট করবে। না দিলে প্রি-রিটেন দেখাবে।</p>
+<label>প্রোভাইডার</label><select id="pv"><option value="deepseek">DeepSeek</option><option value="gemini">Google Gemini</option></select>
+<label>API কী</label><input type="password" id="pk" placeholder="API কী পেস্ট করো...">
+<button class="sv" id="sv">সেভ করো</button><div class="st" id="sst"></div><button class="cl" id="cl">কী মুছে ফেলো</button></div>
+<div class="mo" id="mo"><div class="md" id="md"><button id="mx"><i class="fas fa-xmark"></i></button><div id="mb"></div></div></div>
+<div class="tst" id="tt"></div><button class="sb" id="sb"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// ===== সব ফাংশন আগে — এখানে কোড কখনো কাটবে না =====
+var pg=0,cf='all',sq='',aiD=[],ak='',ap='deepseek',PP=6;
+var CM={life:{l:'জীবন',i:'fa-leaf',c:'tg-l',co:'#6BCB77'},health:{l:'স্বাস্থ্য',i:'fa-heart-pulse',c:'tg-h',co:'#4ECDC4'},mental:{l:'মানসিকতা',i:'fa-brain',c:'tg-m',co:'#FF8C42'}};
+var $g=document.getElementById('g'),$si=document.getElementById('si'),$rb=document.getElementById('rb'),
+ $nr=document.getElementById('nr'),$pi=document.getElementById('pi'),$mo=document.getElementById('mo'),
+ $mb=document.getElementById('mb'),$mx=document.getElementById('mx'),$tt=document.getElementById('tt'),
+ $sb=document.getElementById('sb'),$gn=document.getElementById('gn'),$sp=document.getElementById('sp'),
+ $so=document.getElementById('so'),$xb=document.getElementById('xb'),$sv=document.getElementById('sv'),
+ $cl=document.getElementById('cl'),$sst=document.getElementById('sst'),$pv=document.getElementById('pv'),
+ $pk=document.getElementById('pk');
+
+function tt(m){$tt.textContent=m;$tt.className='tst s';setTimeout(function(){$tt.className='tst';},2200);}
+function gi(){if(ak&&aiD.length){var s=pg*PP,e=s+PP,sl=aiD.slice(s,e);if(sl.length)return{d:sl,a:1};}var s=pg*PP,e=s+PP;return{d:D.slice(s,e),a:0};}
+function fl(a){return a.filter(function(x){return(cf==='all'||x.c===cf)&&(sq===''||x.t.indexOf(sq)>=0||x.p.some(function(p){return p.indexOf(sq)>=0}));});}
+
+function render(anim){
+var o=gi(),f=fl(o.d);$g.innerHTML='';$pi.innerHTML='';
+if(!f.length){$nr.style.display='block';return;}
+ $nr.style.display='none';
+ $pi.textContent='পেজ '+(pg+1)+' — '+f.length+'টা কন্টেন্ট'+(o.a?' (AI)':'');
+f.forEach(function(a,i){
+var c=CM[a.c]||CM.life,cd=document.createElement('article');
+cd.className='c';cd.tabIndex=0;cd.style.setProperty('--co',c.co);
+cd.innerHTML='<span class="tg '+c.c+'"><i class="fas '+c.i+'"></i> '+c.l+'</span><h2 class="ct">'+a.t+'</h2><p class="cx">'+(a.p[0]||'').substring(0,100)+'...</p><div class="cm"><span><i class="far fa-clock"></i> '+(a.tm||4)+' মিনিট</span>'+(a.r?'<span class="cr"><i class="fas fa-bookmark"></i> রেফারেন্স</span>':'')+'</div>';
+cd.onclick=function(){om(a);};
+cd.onkeydown=function(e){if(e.key==='Enter')om(a);};
+ $g.appendChild(cd);
+if(anim)setTimeout(function(){cd.classList.add('s');},35+i*50);
+else cd.classList.add('s');
+});}
+
+function om(a){
+var c=CM[a.c]||CM.life;
+ $mb.innerHTML='<span class="tg '+c.c+'"><i class="fas '+c.i+'"></i> '+c.l+'</span><div class="mt">'+a.t+'</div><div class="mb">'+a.p.map(function(p){return'<p>'+p+'</p>';}).join('')+'</div>'+(a.r?'<div class="mr"><b>রেফারেন্স</b>'+a.r+'</div>':'');
+ $mo.classList.add('o');document.body.style.overflow='hidden';
+ $mb.parentElement.scrollTop=0;}
+function cm(){$mo.classList.remove('o');document.body.style.overflow='';}
+ $mx.onclick=cm;$mo.onclick=function(e){if(e.target===$mo)cm();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cm();});
+
+document.querySelectorAll('.fb').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('.fb').forEach(function(x){x.classList.remove('on');});
+b.classList.add('on');cf=b.dataset.f;render(false);};});
+
+var sTO;$si.oninput=function(e){clearTimeout(sTO);sTO=setTimeout(function(){sq=e.target.value.trim();render(false);},200);};
+
+ $rb.onclick=function(){
+ $rb.disabled=true;$rb.classList.add('ld');$rb.querySelector('span').textContent='লোড হচ্ছে...';
+ $g.innerHTML='';for(var i=0;i<4;i++){var s=document.createElement('div');s.style.cssText='background:#191815;border:1px solid #2A2925;border-radius:13px;padding:18px';var d;for(var j=0;j<4;j++){d=document.createElement('div');d.style.cssText='height:9px;background:#2A2925;border-radius:4px;margin-bottom:6px';if(j===0){d.style.width='40px';d.style.height='13px';d.style.marginBottom='10px';}s.appendChild(d);} $g.appendChild(s);}
+ $nr.style.display='none';$pi.innerHTML='';
+if(ak){
+var xh=new XMLHttpRequest();xh.open('POST',ap==='deepseek'?'https://api.deepseek.com/chat/completions':'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+ak,true);
+xh.setRequestHeader('Content-Type','application/json');if(ap==='deepseek')xh.setRequestHeader('Authorization','Bearer '+ak);
+var pr='তুমি বাংলা কন্টেন্ট রাইটার। '+PP+'টা ইউনিক কন্টেন্ট লিখো জীবন, স্বাস্থ্য, মানসিকতা নিয়ে। প্রমিত কিন্তু সহজবোধ্য বাংলা, দৈনন্দিন জীবন, স্বাস্থ্য ও মানসিকতা নিয়ে ইউনিক টপিক, সহানুভূতিশীল টোন, ভুল বা মিশ্র শব্দ নয়, বুলেট নয়, প্যারাগ্রাফ আকারে ৪-৬ প্যারা, কিছুতে বিশ্বাসযোগ্য রেফারেন্স। JSON: [{"t":"টাইটেল","c":"life বা health বা mental","tm":4,"r":null,"p":["প্যারা"]}] শুধু JSON।';
+var bd=ap==='deepseek'?JSON.stringify({model:'deepseek-chat',messages:[{role:'user',content:pr}],temperature:0.9,max_tokens:8000}):JSON.stringify({contents:[{parts:[{text:pr}]}],generationConfig:{temperature:0.9,maxOutputTokens:8000}});
+xh.onreadystatechange=function(){if(xh.readyState===4){
+ $rb.disabled=false;$rb.classList.remove('ld');$rb.querySelector('span').textContent='নতুন কন্টেন্ট দেখো';
+if(xh.status===200){try{var tx=ap==='deepseek'?JSON.parse(xh.responseText).choices[0].message.content:JSON.parse(xh.responseText).candidates[0].content.parts[0].text;var m=tx.match(/\[[\s\S]*\]/);if(m){aiD=JSON.parse(m[0]);pg=0;render(true);tt('AI থেকে নতুন কন্টেন্ট লোড হয়েছে');return;}}catch(e){}}
+pg=(pg+1)%Math.ceil(D.length/PP);render(true);tt('প্রি-রিটেন কন্টেন্ট দেখাচ্ছি');}};
+xh.send(bd);
+}else{pg=(pg+1)%Math.ceil(D.length/PP);render(true);tt('নতুন কন্টেন্ট লোড হয়েছে');$rb.disabled=false;$rb.classList.remove('ld');$rb.querySelector('span').textContent='নতুন কন্টেন্ট দেখো';}};
+
+ $gn.onclick=function(){$sp.classList.add('o');$so.classList.add('o');};
+function csp(){$sp.classList.remove('o');$so.classList.remove('o');}
+ $xb.onclick=csp;$so.onclick=csp;
+(function(){var k=localStorage.getItem('kl_k'),p=localStorage.getItem('kl_p');if(k){ak=k;$pk.value=k;$gn.classList.add('on');}if(p){ap=p;$pv.value=p;}})();
+ $sv.onclick=function(){var k=$pk.value.trim(),p=$pv.value;if(!k){$sst.className='st no';$sst.textContent='API কী দাও';return;}ak=k;ap=p;localStorage.setItem('kl_k',k);localStorage.setItem('kl_p',p);$gn.classList.add('on');$sst.className='st ok';$sst.textContent='সেভ হয়েছে! রিফ্রেশ করো';setTimeout(function(){$sst.className='st';},3500);};
+ $cl.onclick=function(){ak='';localStorage.removeItem('kl_k');localStorage.removeItem('kl_p');$pk.value='';aiD=[];$gn.classList.remove('on');$sst.className='st ok';$sst.textContent='কী মুছে ফেলা হয়েছে';setTimeout(function(){$sst.className='st';},2500);};
+
+window.onscroll=function(){$sb.classList.toggle('v',scrollY>250);};
+ $sb.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+
+// ===== ডাটা সবচেই শেষে — এখানে কাটলেও সাইট কাজ করবে =====
+var D=[
+  {
+    "t": "শ্বশুরবাড়ির টানাপোড়েন যখন দাম্পত্যে ছায়া ফেলে",
+    "c": "life",
+    "tm": 6,
+    "r": "Family Systems Theory — Murray Bowen",
+    "p": [
+      "বিয়ের পর মানুষ শুধু একজন সঙ্গীকে নয়, একটি নতুন পারিবারিক পরিবেশকেও গ্রহণ করে। অনেক সময় এই পরিবেশে ভালোবাসা থাকে, আবার অদৃশ্য প্রত্যাশা, তুলনা, অভিযোগ আর ভুল বোঝাবুঝিও থাকে। এসব চাপ যদি দীর্ঘদিন জমে থাকে, তাহলে তা স্বামী-স্ত্রীর সম্পর্কের ভেতরে ঢুকে পড়ে।",
+      "সমস্যা হয় যখন একজন সঙ্গী নিজেকে দুই দিক থেকে টানাটানির মধ্যে পায়। একদিকে নিজের বাবা-মা বা পরিবারের আবেগ, অন্যদিকে জীবনসঙ্গীর নিরাপত্তা ও সম্মান। তখন স্পষ্ট অবস্থান না নিলে ছোট ঘটনা বড় ঝগড়ায় পরিণত হয়।",
+      "দাম্পত্যে শান্তি রাখতে হলে শ্বশুরবাড়ির সঙ্গে যুদ্ধ নয়, সীমারেখা দরকার। কোন বিষয়ে পরিবারের মতামত নেওয়া হবে, আর কোন সিদ্ধান্ত স্বামী-স্ত্রী নিজেরা নেবে—এটা দুজনের মধ্যে পরিষ্কার থাকা জরুরি।",
+      "সবচেয়ে গুরুত্বপূর্ণ হলো, অভিযোগ জমিয়ে না রেখে শান্ত সময়ে কথা বলা। ‘তোমার পরিবার সবসময় এমন’ না বলে বলা যায়, ‘এই ঘটনার পর আমি একা ও অস্বস্তিতে পড়েছিলাম।’ ভাষা বদলালে কথার ফলও বদলায়।",
+      "পরিবারকে সম্মান করা ভালো, কিন্তু নিজের ঘরের শান্তিকে অবহেলা করা ভালোবাসা নয়। সুস্থ সম্পর্কের মানে হলো—সবাইকে খুশি করার চেয়ে নিজের সংসারকে নিরাপদ রাখা।"
+    ]
+  },
+  {
+    "t": "অফিসে সবসময় ভালো মানুষ হতে গিয়ে ক্লান্ত হয়ে যাচ্ছেন?",
+    "c": "mental",
+    "tm": 5,
+    "r": "Emotional Labor — Arlie Hochschild",
+    "p": [
+      "অফিসে আমরা অনেকেই ভদ্রতা আর ভালো মানুষ হওয়ার নামে নিজের অনুভূতিকে চাপা দিই। মন খারাপ থাকলেও হাসি, বিরক্ত লাগলেও ‘ঠিক আছে’ বলি, অন্যায়ের প্রতিবাদ করতে চাইলেও চুপ থাকি। বাইরে থেকে এটা পরিণত আচরণ মনে হলেও ভেতরে ভেতরে শক্তি ক্ষয় হয়।",
+      "এই অনুভূতি সামলানোর কাজকে মনোবিজ্ঞানের ভাষায় emotional labor বলা হয়। কাজের জায়গায় এটা প্রয়োজনীয়, কিন্তু সারাদিন নিজের আসল অনুভূতি লুকিয়ে রাখলে মানুষ মানসিকভাবে ক্লান্ত হয়ে পড়ে।",
+      "এর প্রভাব শুধু অফিসে থাকে না। বাসায় ফিরে কথা বলতে ইচ্ছা করে না, ছোট প্রশ্নেও বিরক্ত লাগে, নিজের মানুষদের সঙ্গে দূরত্ব তৈরি হয়। কারণ শরীর বাসায় ফিরলেও মনের চাপ তখনও অফিসেই আটকে থাকে।",
+      "সমাধান হলো সীমারেখা শেখা। সব আলোচনায় অংশ নিতে হবে না, সব অনুরোধে হ্যাঁ বলতে হবে না, সবসময় available থাকাও দায়িত্বশীলতার প্রমাণ নয়।",
+      "দিনের শেষে নিজের জন্য দশ মিনিট নীরবতা, ছোট হাঁটা, বা ফোন ছাড়া এক কাপ চা—এগুলো বিলাসিতা নয়। এগুলোই মানসিক ব্যাটারি চার্জ করার উপায়।"
+    ]
+  },
+  {
+    "t": "সোশ্যাল মিডিয়ার পারফেক্ট জীবনের পেছনের বাস্তবতা",
+    "c": "mental",
+    "tm": 5,
+    "r": "Social Comparison Theory — Leon Festinger",
+    "p": [
+      "সোশ্যাল মিডিয়ায় সবার জীবন খুব সুন্দর দেখায়। কারও ক্যাফে, কারও ভ্রমণ, কারও নতুন কেনাকাটা, কারও হাসিমুখের ছবি। এগুলো দেখতে দেখতে মনে হতে পারে, শুধু আমার জীবনটাই যেন সাধারণ।",
+      "কিন্তু আমরা ভুলে যাই, সোশ্যাল মিডিয়া মানুষের পুরো জীবন নয়; এটা জীবনের নির্বাচিত অংশ। কেউ সাধারণত ঝগড়া, হতাশা, ক্লান্তি বা ব্যর্থতার ছবি পোস্ট করে না। ফলে আমরা নিজের বাস্তব জীবনকে অন্যের সাজানো মুহূর্তের সঙ্গে তুলনা করি।",
+      "এই তুলনা খুব নিঃশব্দে আত্মসম্মান কমিয়ে দেয়। মনে হয় আমি পিছিয়ে আছি, আমার অর্জন কম, আমার আনন্দ ছোট। অথচ বাস্তবতা হলো—প্রত্যেক মানুষের জীবনেই আলো-ছায়া দুটোই আছে।",
+      "নিজেকে বাঁচাতে মাঝে মাঝে প্রশ্ন করুন: আমি কি তথ্য নিচ্ছি, নাকি নিজের সঙ্গে অন্যায় তুলনা করছি? কোনো পোস্ট দেখার পর যদি মন খারাপ হয়, সেটি বিনোদন নয়; সেটি মানসিক চাপ।",
+      "সবচেয়ে ভালো detox হলো ফোন নামিয়ে বাস্তব কোনো ছোট কাজ করা—ঘর গুছানো, হাঁটা, কারও সঙ্গে কথা বলা, বা নিজের জন্য খাবার বানানো। জীবনের আসল উষ্ণতা স্ক্রিনে নয়, দৈনন্দিন ছোট মুহূর্তে।"
+    ]
+  },
+  {
+    "t": "‘তোমার জন্য সব করেছি’—ভালোবাসা নাকি অদৃশ্য ঋণ?",
+    "c": "life",
+    "tm": 5,
+    "r": "Guilt Tripping in Relationships",
+    "p": [
+      "ভালোবাসার সম্পর্কের মধ্যে ত্যাগ থাকে, যত্ন থাকে, একে অন্যের জন্য কিছু করার ইচ্ছা থাকে। কিন্তু সেই ত্যাগ যদি বারবার হিসাব হিসেবে ফিরে আসে, তখন ভালোবাসা ধীরে ধীরে অদৃশ্য ঋণে পরিণত হয়।",
+      "‘তোমার জন্য সব করেছি’—এই বাক্যটি শুনতে আবেগপূর্ণ, কিন্তু অনেক সময় এর ভেতরে চাপ থাকে। এতে অন্য মানুষটি মনে করতে থাকে, নিজের সিদ্ধান্ত নেওয়ার অধিকার তার কমে গেছে।",
+      "পরিবার, বন্ধুত্ব বা দাম্পত্য—সব সম্পর্কেই এই ঘটনা ঘটতে পারে। কেউ যদি নিজের কষ্টের কথা বলে, সেটি বোঝা দরকার। কিন্তু কষ্টকে অস্ত্র বানিয়ে অন্যের স্বাধীনতা আটকে দেওয়া সুস্থ আচরণ নয়।",
+      "ভালোবাসার ভাষা হওয়া উচিত, ‘আমি তোমার পাশে আছি।’ ভালোবাসার ভাষা হওয়া উচিত নয়, ‘তাই তোমাকে আমার মতো চলতেই হবে।’",
+      "কেউ আপনার জন্য কিছু করেছে—তার মূল্য দিন। কিন্তু সেই কৃতজ্ঞতা যেন নিজের জীবন, পছন্দ, সীমারেখা ও মানসিক শান্তি বিসর্জনের কারণ না হয়।"
+    ]
+  },
+  {
+    "t": "রাতে বারবার কিছু খেতে ইচ্ছা করার পেছনের কারণ",
+    "c": "health",
+    "tm": 5,
+    "r": "Mindful Eating & Stress Response",
+    "p": [
+      "রাতের খাবার খাওয়ার পরও অনেকের মনে হয়, ‘আরেকটু কিছু খাই।’ পেট ভরা, তবু মন ভরে না। এই অনুভূতি সবসময় শারীরিক ক্ষুধা নয়; অনেক সময় এটি ক্লান্তি, একাকিত্ব, বিরক্তি বা চাপের প্রতিক্রিয়া।",
+      "দিনভর কাজ, দুশ্চিন্তা বা আবেগ চেপে রাখার পর রাতে মস্তিষ্ক দ্রুত আরাম খোঁজে। মিষ্টি, চিপস, বিস্কুট বা ফাস্টফুড তখন সহজ আনন্দের মতো লাগে। কয়েক মিনিট ভালো লাগে, কিন্তু পরে অপরাধবোধ আসে।",
+      "এই চক্র ভাঙতে প্রথম কাজ হলো নিজেকে দোষ না দেওয়া। প্রশ্ন করুন—আমি কি সত্যিই ক্ষুধার্ত, নাকি ক্লান্ত? যদি ক্লান্ত হন, খাবার নয়; হয়তো বিশ্রাম, পানি, কথা বলা বা ঘুম দরকার।",
+      "খেতে ইচ্ছা করলে ধীরে খান, ছোট পরিমাণ নিন, আর ফোন স্ক্রল করতে করতে খাবেন না। মনোযোগ দিয়ে খেলে শরীর দ্রুত বুঝতে পারে কখন থামা দরকার।",
+      "প্রয়োজন হলে স্বাস্থ্য বিশেষজ্ঞের পরামর্শ নিন, বিশেষ করে যদি রাতের অতিরিক্ত খাওয়া নিয়মিত হয় বা শরীর-মন দুটোকেই প্রভাবিত করে। ছোট সচেতনতা বড় পরিবর্তনের শুরু।"
+    ]
+  },
+  {
+    "t": "সরি বলতে এত কষ্ট হয় কেন?",
+    "c": "mental",
+    "tm": 4,
+    "r": "Conflict Repair in Relationships",
+    "p": [
+      "‘সরি’ খুব ছোট শব্দ, কিন্তু অনেকের জন্য এটি বলা ভীষণ কঠিন। কারণ সরি বললেই যেন মনে হয় আমি হেরে গেলাম, আমি ছোট হয়ে গেলাম, বা অন্য মানুষটি সুযোগ পেয়ে যাবে।",
+      "আসলে সরি বলা আত্মসম্মান কমায় না; বরং সম্পর্কের নিরাপত্তা বাড়ায়। ভুল স্বীকার করা মানে নিজের চরিত্র খারাপ প্রমাণ করা নয়। ভুল স্বীকার করা মানে আমি সম্পর্কটাকে আমার ইগোর চেয়ে বেশি গুরুত্ব দিচ্ছি।",
+      "অনেক সময় আমরা সরি না বলে যুক্তি দিতে শুরু করি। ‘আমি তো এমন বলতে চাইনি’, ‘তুমি ভুল বুঝেছ’, ‘তুমিও তো করেছিলে’—এসব কথায় মূল কষ্ট ঢাকা পড়ে যায়।",
+      "ভালো সরি হলো স্পষ্ট, ছোট এবং দায়িত্ব নেওয়া। যেমন: ‘আমি ওইভাবে কথা বলে তোমাকে কষ্ট দিয়েছি। এটা ঠিক হয়নি। আমি চেষ্টা করব পরেরবার শান্তভাবে বলতে।’",
+      "সম্পর্কে সবসময় ঠিক হওয়া জরুরি নয়। অনেক সময় সম্পর্ক বাঁচে তখনই, যখন কেউ একজন আগে নরম হতে শেখে।"
+    ]
+  },
+  {
+    "t": "ছেলেদের কান্না থামিয়ে দেওয়ার দীর্ঘমেয়াদি ক্ষতি",
+    "c": "life",
+    "tm": 5,
+    "r": "Emotional Socialization",
+    "p": [
+      "‘ছেলে হয়ে কাঁদছ?’—এই কথাটি অনেক ছেলের শৈশবের পরিচিত বাক্য। শুনতে সাধারণ মনে হলেও এর প্রভাব গভীর। এতে ছেলে শিশুরা শিখে যায়, কষ্ট দেখানো লজ্জার, কান্না দুর্বলতার, আর আবেগ লুকিয়ে রাখাই শক্তি।",
+      "বড় হওয়ার পর এই শিক্ষা সম্পর্কের মধ্যে সমস্যা তৈরি করে। অনেক পুরুষ রাগ দেখাতে পারেন, কিন্তু দুঃখ, ভয় বা অসহায়তা প্রকাশ করতে পারেন না। ফলে প্রিয় মানুষও বুঝতে পারে না, তার ভেতরে কী চলছে।",
+      "আবেগ চাপা রাখা মানে আবেগ শেষ হয়ে যাওয়া নয়। বরং তা জমে গিয়ে বিরক্তি, দূরত্ব, অতিরিক্ত চুপ থাকা বা হঠাৎ বিস্ফোরণ হিসেবে বের হতে পারে।",
+      "একটি ছেলেকে কান্না করতে দেওয়া তাকে দুর্বল বানায় না। বরং তাকে শেখায়—মানুষ হওয়া মানেই অনুভব করা। শক্ত মানুষও কাঁদে, শুধু কাঁদার পর আবার দাঁড়াতে শেখে।",
+      "পরিবারে ছোট ছেলেকে বলুন, ‘কাঁদতে পারো, আমি আছি।’ এই একটি বাক্য তার ভবিষ্যৎ সম্পর্ককে অনেক বেশি নিরাপদ করতে পারে।"
+    ]
+  },
+  {
+    "t": "অনলাইনে অপরিচিতকে দ্রুত বিশ্বাস করার মনস্তত্ত্ব",
+    "c": "mental",
+    "tm": 5,
+    "r": "Hyperpersonal Communication Model — Joseph Walther",
+    "p": [
+      "অনলাইনে কারও সঙ্গে দুই-তিন দিন কথা বলেই মনে হতে পারে, এই মানুষটি আমাকে খুব ভালো বোঝে। বাস্তবে দেখা হয়নি, তবু কথায় এক ধরনের ঘনিষ্ঠতা তৈরি হয়। এর পেছনে একটি বড় কারণ হলো আমরা অনলাইনে ফাঁকা জায়গাগুলো নিজের কল্পনা দিয়ে পূরণ করি।",
+      "সামনাসামনি কথা বললে চোখের ভাষা, কণ্ঠের ওঠানামা, আচরণ, অস্বস্তি—অনেক কিছু বোঝা যায়। কিন্তু চ্যাটে শুধু শব্দ থাকে। তাই মানুষটি কেমন, সেটি আমরা অনেক সময় নিজের পছন্দমতো ভেবে নিই।",
+      "এ কারণে অনলাইন যোগাযোগ দ্রুত গভীর মনে হতে পারে। কিন্তু দ্রুত ঘনিষ্ঠতা মানেই নিরাপদ সম্পর্ক নয়। কেউ ভালো লিখতে পারে বলেই সে ভালো মানুষ—এটা নিশ্চিত নয়।",
+      "নিজেকে সময় দিন। ব্যক্তিগত তথ্য, ছবি, টাকা বা আবেগের বড় সিদ্ধান্ত খুব দ্রুত শেয়ার করবেন না। কথার ধারাবাহিকতা, আচরণের মিল, সীমারেখার প্রতি সম্মান—এসব দেখুন।",
+      "অনলাইনে ভালো মানুষ পাওয়া যায়, সন্দেহ নেই। তবে বিশ্বাসের আগে পর্যবেক্ষণ দরকার। আবেগ দ্রুত হতে পারে, কিন্তু বিশ্বাস ধীরে তৈরি হওয়াই নিরাপদ।"
+    ]
+  },
+  {
+    "t": "বাচ্চাকে ‘বড় হলে বুঝবে’ বলার বদলে কী বলবেন",
+    "c": "life",
+    "tm": 4,
+    "r": "Child Emotional Validation",
+    "p": [
+      "বাচ্চারা যখন প্রশ্ন করে, আমরা অনেক সময় বিরক্ত হয়ে বলি, ‘বড় হলে বুঝবে।’ এতে মুহূর্তের ঝামেলা কমে, কিন্তু শিশুর কৌতূহল ও অনুভূতি উপেক্ষিত হয়।",
+      "একটি শিশু সবকিছু বড়দের মতো বুঝবে না—এটাই স্বাভাবিক। কিন্তু তার প্রশ্নকে গুরুত্ব দিলে সে শেখে, তার ভাবনা মূল্যবান। আর বারবার থামিয়ে দিলে সে ধীরে ধীরে প্রশ্ন করা বন্ধ করে দেয়।",
+      "সব প্রশ্নের জটিল উত্তর দিতে হবে না। সহজ করে বলা যায়, ‘এটা বড়দের একটি সিদ্ধান্ত, তবে তোমার কৌতূহল ভালো লেগেছে।’ বা ‘এখন যতটুকু বুঝবে, আমি ততটুকু বলছি।’",
+      "শিশুর সঙ্গে কথা বলার সময় তথ্যের পাশাপাশি নিরাপত্তাও দিতে হয়। সে যেন বুঝতে পারে—প্রশ্ন করলে বকা খেতে হয় না, ভুল বুঝলে হাসাহাসি হয় না।",
+      "আজ যে শিশুর প্রশ্নকে সম্মান করা হয়, কাল সে নিজের মতামত স্পষ্টভাবে বলতে শেখে। কৌতূহলকে চুপ করাবেন না; সেটাই শেখার দরজা।"
+    ]
+  },
+  {
+    "t": "পেটের মেদ কমানো নিয়ে সবচেয়ে জনপ্রিয় ভুল ধারণা",
+    "c": "health",
+    "tm": 5,
+    "r": "General Fitness Principle — Spot Reduction Myth",
+    "p": [
+      "অনেকে মনে করেন শুধু সিট-আপ বা ক্রাঞ্চ করলেই পেটের মেদ কমে যাবে। বাস্তবে শরীরের কোনো নির্দিষ্ট জায়গা থেকে আলাদা করে চর্বি কমানো সাধারণত সম্ভব নয়। শরীর মেদ কমায় সামগ্রিকভাবে।",
+      "পেটের ব্যায়াম অবশ্যই উপকারী। এটি core muscle শক্ত করে, posture ভালো করতে সাহায্য করে। কিন্তু মেদ কমাতে হলে খাবার, ঘুম, নিয়মিত নড়াচড়া এবং মোট ক্যালরি—সবকিছুর ভূমিকা থাকে।",
+      "স্ট্রেস ও ঘুমের অভাবও শরীরের ওজন নিয়ন্ত্রণে প্রভাব ফেলতে পারে। রাত জাগা, অনিয়মিত খাবার, অতিরিক্ত প্রক্রিয়াজাত খাবার—এসব ধীরে ধীরে পেটের চারপাশে চর্বি বাড়াতে পারে।",
+      "ভালো শুরু হতে পারে খুব সাধারণভাবে: প্রতিদিন হাঁটা, প্রোটিন ও আঁশযুক্ত খাবার বাড়ানো, মিষ্টি পানীয় কমানো, এবং ঘুমকে গুরুত্ব দেওয়া।",
+      "দ্রুত ফলের লোভে অস্বাস্থ্যকর ডায়েট করবেন না। শরীরকে শাস্তি দিলে নয়, যত্ন দিলে পরিবর্তন টেকসই হয়।"
+    ]
+  },
+  {
+    "t": "ঘুম থেকে উঠেই ফোন ধরার অদৃশ্য ক্ষতি",
+    "c": "health",
+    "tm": 4,
+    "r": "Digital Wellbeing & Sleep Hygiene",
+    "p": [
+      "অ্যালার্ম বন্ধ করার সঙ্গে সঙ্গে ফোন হাতে নেওয়া এখন অনেকের অভ্যাস। চোখ পুরো খোলার আগেই নোটিফিকেশন, মেসেজ, খবর, রিল—সব একসঙ্গে মাথায় ঢুকে যায়।",
+      "ঘুম থেকে ওঠার পর প্রথম কয়েক মিনিট মন তুলনামূলক শান্ত থাকে। এই সময় ফোনের দ্রুত তথ্য মস্তিষ্ককে হঠাৎ ব্যস্ত করে দেয়। ফলে দিনের শুরুতেই অস্থিরতা, তুলনা, তাড়া বা অকারণ বিরক্তি তৈরি হতে পারে।",
+      "আরেকটি সমস্যা হলো সময় হারিয়ে যাওয়া। পাঁচ মিনিট স্ক্রল করতে গিয়ে ত্রিশ মিনিট চলে যায়। তারপর তাড়াহুড়ো করে দিন শুরু হয়, আর মনে হয় সকালটাই নষ্ট হয়ে গেল।",
+      "একটি ছোট নিয়ম বানান: ঘুম থেকে ওঠার পর প্রথম দশ মিনিট ফোন নয়। পানি খান, পর্দা সরান, একটু শ্বাস নিন, বিছানা গুছান।",
+      "সকাল সুন্দর করতে বড় রুটিন লাগে না। শুধু দিনের শুরুতে নিজের মনকে অন্যের পোস্টের হাতে তুলে না দিলেই অনেক শান্তি ফিরে আসে।"
+    ]
+  },
+  {
+    "t": "নিজের ভালো কাজের প্রশংসা করতে লজ্জা কেন লাগে?",
+    "c": "mental",
+    "tm": 4,
+    "r": "Self-Compassion — Kristin Neff",
+    "p": [
+      "অন্য কেউ ভালো করলে আমরা সহজে বলি, ‘দারুণ করেছ।’ কিন্তু নিজের কোনো কাজ ভালো হলে মনে হয়, নিজেকে প্রশংসা করলে অহংকার হয়ে যাবে। এই ভাবনাই অনেক সময় আমাদের আত্মবিশ্বাস আটকে রাখে।",
+      "নিজেকে প্রশংসা করা মানে নিজেকে সবার সেরা ভাবা নয়। এর মানে হলো নিজের চেষ্টা, ধৈর্য আর অগ্রগতিকে স্বীকার করা।",
+      "যে মানুষ নিজের ছোট অর্জন দেখতে পারে না, সে বড় অর্জনের পরও খালি অনুভব করে। কারণ তার মন অভ্যস্ত হয়ে যায় শুধু ভুল ধরতে, ভালোটা না দেখতে।",
+      "প্রতিদিন রাতে একটি বাক্য লিখুন: আজ আমি কোন কাজটা ভালো করেছি? সেটা খুব ছোট হলেও চলবে—সময়মতো উঠেছি, কাউকে ভালোভাবে উত্তর দিয়েছি, নিজের রাগ সামলেছি।",
+      "নিজের প্রতি কোমল হওয়া দুর্বলতা নয়। এটি এমন এক অভ্যাস, যা মানুষকে ভেঙে পড়ার বদলে আবার চেষ্টা করতে সাহায্য করে।"
+    ]
+  },
+  {
+    "t": "সিঙ্গেল থাকার স্বাধীনতাকে ছোট করে দেখবেন না",
+    "c": "life",
+    "tm": 4,
+    "p": [
+      "সিঙ্গেল থাকা মানেই একা বা অসম্পূর্ণ থাকা নয়। অনেক সময় এটি নিজের সঙ্গে সম্পর্ক ভালো করার একটি সুন্দর সময়। কারও অনুমতি ছাড়া পরিকল্পনা করা, নিজের পছন্দে দিন কাটানো, নিজের ছন্দে থাকা—এসবও জীবনের গুরুত্বপূর্ণ আনন্দ।",
+      "আমাদের সমাজে সম্পর্ককে এত বড় করে দেখা হয় যে একা থাকাকে অনেক সময় সমস্যা মনে করা হয়। অথচ সুস্থভাবে একা থাকতে শেখা ভবিষ্যতের সম্পর্ককেও ভালো করে।",
+      "যে মানুষ নিজের সঙ্গে শান্তিতে থাকতে পারে, সে সম্পর্কেও কম আঁকড়ে ধরে। সে ভালোবাসে, কিন্তু নিজের অস্তিত্ব হারিয়ে ফেলে না।",
+      "এই সময়টাকে অপেক্ষার ঘর ভাববেন না। নতুন কিছু শেখা, নিজের অর্থনীতি গোছানো, শরীরের যত্ন নেওয়া, বন্ধুত্ব গভীর করা—এসবই জীবন।",
+      "সম্পর্ক সুন্দর, কিন্তু নিজের সঙ্গে বন্ধুত্বও কম সুন্দর নয়। সিঙ্গেল সময়কে শূন্যতা নয়, নিজের ভেতর বাড়ি বানানোর সময় ভাবুন।"
+    ]
+  },
+  {
+    "t": "মেসেজ ডিলিট হলে এত জানতে ইচ্ছা করে কেন?",
+    "c": "mental",
+    "tm": 4,
+    "r": "Zeigarnik Effect",
+    "p": [
+      "কেউ মেসেজ পাঠিয়ে ডিলিট করলে মাথায় সঙ্গে সঙ্গে প্রশ্ন আসে—কী লিখেছিল? ভুল করে পাঠিয়েছিল, নাকি আমার সম্পর্কে কিছু বলেছিল? এই কৌতূহল খুব স্বাভাবিক।",
+      "মানুষের মস্তিষ্ক অসম্পূর্ণ তথ্য পছন্দ করে না। কোনো গল্প মাঝপথে থেমে গেলে সেটি মাথায় ঘুরতে থাকে। ডিলিটেড মেসেজও ঠিক এমন একটি অসম্পূর্ণ গল্প।",
+      "কিন্তু সব অসম্পূর্ণতা পূরণ করা দরকার নেই। অনেক সময় মেসেজটি সত্যিই ভুল ছিল, অপ্রাসঙ্গিক ছিল, বা পাঠানোর পর মানুষটি মত বদলেছে।",
+      "নিজেকে জিজ্ঞেস করুন: জানলে কি আমার উপকার হবে, নাকি শুধু অস্থিরতা বাড়বে? যদি উপকার না হয়, তাহলে কৌতূহলকে কৌতূহল হিসেবেই থাকতে দিন।",
+      "সব রহস্যের উত্তর খুঁজতে গেলে শান্তি হারায়। কখনও কখনও মানসিক সুস্থতার জন্য ‘জানতেই হবে’ ভাবনাটাকে ছেড়ে দেওয়া ভালো।"
+    ]
+  },
+  {
+    "t": "ছুটির দিনে কিছু না করলে অপরাধবোধ কেন হয়?",
+    "c": "life",
+    "tm": 4,
+    "r": "Rest & Productivity Culture",
+    "p": [
+      "ছুটির দিনেও অনেকের মনে হয়, কিছু একটা করা উচিত ছিল। বিশ্রাম নিলেও অপরাধবোধ আসে—সময় নষ্ট করলাম, কাজ এগোল না, সবাই কত productive।",
+      "এই অপরাধবোধের পেছনে আছে সবসময় ব্যস্ত থাকার সংস্কৃতি। আমরা বিশ্রামকে প্রয়োজন নয়, পুরস্কার ভাবতে শিখেছি। যেন অনেক কাজ করার পরই বিশ্রামের অধিকার পাওয়া যায়।",
+      "কিন্তু শরীর-মন মেশিন নয়। বিশ্রাম না পেলে মনোযোগ কমে, রাগ বাড়ে, কাজের মানও খারাপ হয়। তাই কিছু না করা সবসময় অলসতা নয়; অনেক সময় সেটাই পুনরুদ্ধার।",
+      "ছুটির দিনে ছোট একটি পরিকল্পনা রাখুন—একটি প্রয়োজনীয় কাজ, একটি আনন্দের কাজ, আর একটি বিশ্রামের সময়। সবকিছু গুছিয়ে ফেলার চাপ নেবেন না।",
+      "একটি ভালো ছুটি আপনাকে নতুন সপ্তাহের জন্য শক্তি দেয়। তাই বিশ্রামকে অপরাধ নয়, দায়িত্ব হিসেবে দেখুন।"
+    ]
+  },
+  {
+    "t": "নিজের প্রয়োজন বলতে শেখা একটি জীবনদক্ষতা",
+    "c": "mental",
+    "tm": 4,
+    "r": "Assertive Communication",
+    "p": [
+      "অনেকেই নিজের প্রয়োজন বলতে পারেন না। মনে হয় বললে মানুষ বিরক্ত হবে, স্বার্থপর ভাববে, বা সম্পর্ক নষ্ট হবে। তাই চুপ থাকা সহজ মনে হয়।",
+      "কিন্তু দীর্ঘদিন চুপ থাকলে ভেতরে অভিমান জমে। মানুষ আপনার প্রয়োজন বুঝবে—এই আশা সবসময় বাস্তবসম্মত নয়। অনেক সময় স্পষ্ট করে বলতেই হয়।",
+      "নিজের প্রয়োজন বলা মানে দাবি করা নয়। এটি হতে পারে খুব শান্ত একটি বাক্য: ‘আজ আমি একটু বিশ্রাম চাই’, ‘এই কথাটা আমার ভালো লাগেনি’, ‘এটা করতে আমার সময় লাগবে।’",
+      "যারা আপনাকে সম্মান করে, তারা আপনার সীমারেখাকেও সম্মান করার চেষ্টা করবে। আর কেউ বারবার আপনার প্রয়োজনকে ছোট করে দেখলে সেটিও একটি গুরুত্বপূর্ণ তথ্য।",
+      "নিজেকে প্রকাশ করা শিখতে সময় লাগে। শুরু করুন ছোট জায়গা থেকে। নিজের প্রয়োজনকে লুকিয়ে রাখলে সম্পর্ক শান্ত দেখাতে পারে, কিন্তু ভেতরে ভেতরে দূরত্ব বাড়ে।"
+    ]
+  },
+  {
+    "t": "বিয়ের শুরুতে বিশ্বাস গড়ার ছোট অভ্যাসগুলো",
+    "c": "life",
+    "tm": 5,
+    "r": "Gottman Method — Trust & Bids for Connection",
+    "p": [
+      "বিয়ের শুরুতে ভালোবাসা থাকে, উত্তেজনা থাকে, আবার অচেনা ভয়ও থাকে। দুইজন মানুষ একই ঘরে থাকলেও তাদের অভ্যাস, পরিবার, টাকা, সময় ব্যবস্থাপনা—সবকিছু এক নয়। তাই বিশ্বাস গড়তে সচেতনতা দরকার।",
+      "বিশ্বাস বড় ঘোষণা দিয়ে তৈরি হয় না। তৈরি হয় ছোট ছোট ধারাবাহিকতায়—সময়মতো জানানো, কথা রাখার চেষ্টা, ভুল হলে স্বীকার করা, আর সঙ্গীর অনুভূতিকে হালকা করে না দেখা।",
+      "অনেক দম্পতি ভাবেন, ভালোবাসা থাকলেই সব ঠিক হয়ে যাবে। কিন্তু ভালোবাসার সঙ্গে যোগাযোগ না থাকলে ভুল বোঝাবুঝি দ্রুত বাড়ে।",
+      "প্রতিদিন অন্তত দশ মিনিট এমন কথা বলুন যেখানে ফোন নেই, উপদেশ নেই, বিচার নেই। শুধু শুনুন—আজ দিনটা কেমন গেল, কী ভালো লাগল, কী কষ্ট হলো।",
+      "বিয়ের শুরুতেই যদি নিরাপদ কথা বলার পরিবেশ তৈরি হয়, পরের বড় সমস্যাগুলোও একসঙ্গে সামলানো সহজ হয়। বিশ্বাস আসলে প্রতিদিনের ছোট সিদ্ধান্ত।"
+    ]
+  },
+  {
+    "t": "মেসেজ seen করে উত্তর না দিলে রাগ হয় কেন?",
+    "c": "mental",
+    "tm": 4,
+    "r": "Attachment & Digital Communication",
+    "p": [
+      "মেসেজ seen হয়েছে, কিন্তু উত্তর নেই—এই ছোট ঘটনাও অনেকের মন খারাপ করে দেয়। মনে হয় আমাকে গুরুত্ব দিল না, ইচ্ছা করে এড়িয়ে যাচ্ছে, বা সম্পর্ক বদলে গেছে।",
+      "ডিজিটাল যোগাযোগের সমস্যা হলো, আমরা নীরবতার অর্থ নিজের ভয় দিয়ে বানিয়ে ফেলি। কেউ ব্যস্ত থাকতে পারে, ক্লান্ত থাকতে পারে, কী বলবে বুঝতে না-ও পারে। কিন্তু আমাদের মন দ্রুত নেতিবাচক ব্যাখ্যায় চলে যায়।",
+      "অবশ্য কেউ যদি নিয়মিত অবহেলা করে, সেটি আলাদা বিষয়। কিন্তু এক-দুইবার উত্তর দেরি হলেই নিজের মূল্য নিয়ে সন্দেহ করা কষ্ট বাড়ায়।",
+      "রাগ উঠলে সঙ্গে সঙ্গে আরেকটি মেসেজ না পাঠিয়ে একটু বিরতি নিন। নিজেকে বলুন, ‘উত্তর দেরি হচ্ছে মানেই আমি গুরুত্বহীন নই।’",
+      "সম্পর্কে স্পষ্টতা দরকার হলে শান্তভাবে বলা যায়, ‘উত্তর না পেলে আমি অস্বস্তি বোধ করি। ব্যস্ত থাকলে পরে জানালেও ভালো লাগবে।’ অভিযোগের বদলে অনুভূতি বললে কথোপকথন সহজ হয়।"
+    ]
+  },
+  {
+    "t": "প্রতিদিন প্ল্যান করেও কাজ না হওয়ার আসল কারণ",
+    "c": "life",
+    "tm": 4,
+    "r": "Behavior Design — BJ Fogg",
+    "p": [
+      "নতুন খাতা, সুন্দর টু-ডু লিস্ট, বড় পরিকল্পনা—সব থাকে। কিন্তু দিনের শেষে দেখা যায় কাজের অর্ধেকও হয়নি। তখন নিজেকে অলস মনে হয়। আসলে সমস্যা অনেক সময় ইচ্ছাশক্তির নয়, পরিকল্পনার ধরনে।",
+      "আমরা এমন পরিকল্পনা করি যা বাস্তব দিনের সঙ্গে মেলে না। ঘুম, যাতায়াত, ক্লান্তি, অনাকাঙ্ক্ষিত কাজ—এসব ধরেই পরিকল্পনা করতে হয়। কাগজে নিখুঁত দিন বাস্তবে খুব কমই আসে।",
+      "বড় কাজ শুরু করতে ভয় লাগে। তাই কাজকে এত ছোট করুন যে শুরু করা সহজ হয়। ‘এক ঘণ্টা পড়ব’ না বলে ‘দশ মিনিট পড়ব’ বলুন। শুরু হয়ে গেলে অনেক সময় কাজ নিজেই এগোয়।",
+      "প্রতিদিন তিনটি কাজ বেছে নিন: জরুরি, গুরুত্বপূর্ণ, এবং ছোট। সব কাজ শেষ না হলেও এই তিনটি হলে দিনকে সফল ভাবুন।",
+      "পরিকল্পনার উদ্দেশ্য নিজেকে শাস্তি দেওয়া নয়; নিজের জীবনকে একটু সহজ করা। ছোট পরিকল্পনা নিয়মিত হলে বড় পরিবর্তন আসে।"
+    ]
+  },
+  {
+    "t": "অন্যের সঙ্গে নিজেকে তুলনা করার ফাঁদ",
+    "c": "mental",
+    "tm": 4,
+    "r": "Social Comparison Theory",
+    "p": [
+      "বন্ধু চাকরি পেল, সহপাঠী বিয়ে করল, কেউ ব্যবসা শুরু করল, কেউ বিদেশে গেল—এসব দেখলে নিজের জীবনকে ধীর মনে হতে পারে। তুলনা তখন নিঃশব্দে মন খারাপের কারণ হয়ে দাঁড়ায়।",
+      "তুলনার সমস্যা হলো, আমরা অন্যের ফল দেখি, কিন্তু পথ দেখি না। তার সংগ্রাম, ভয়, ব্যর্থতা, পারিবারিক সুবিধা বা অসুবিধা—সবকিছু আমাদের চোখে পড়ে না।",
+      "নিজের জীবনকে অন্যের timeline দিয়ে মাপলে নিজের অগ্রগতি ছোট লাগে। অথচ প্রত্যেকের শুরু, গতি, সুযোগ এবং দায়িত্ব আলাদা।",
+      "তুলনা কমাতে নিজের মাপকাঠি বানান। গত বছরের আমি আর আজকের আমি—এই তুলনাই বেশি ন্যায্য। আমি কী শিখলাম, কী ছাড়লাম, কীভাবে একটু ভালো হলাম—এসব দেখুন।",
+      "অন্যের সাফল্য আপনার ব্যর্থতার প্রমাণ নয়। পৃথিবীতে জায়গা কম নয়। নিজের পথ ধীর হলেও সেটি আপনার পথ।"
+    ]
+  },
+  {
+    "t": "পানি কম খেলে শুধু তৃষ্ণা নয়, মনও প্রভাবিত হয়",
+    "c": "health",
+    "tm": 4,
+    "r": "Hydration & Cognitive Performance",
+    "p": [
+      "অনেকেই পানি কম খাওয়ার বিষয়টি গুরুত্ব দেন না। তৃষ্ণা পেলেই পানি খাব—এমন ভাবনা সাধারণ, কিন্তু শরীর অনেক সময় তৃষ্ণার আগেই ক্লান্তির সংকেত দিতে শুরু করে।",
+      "পানি কম খেলে মাথা ভার লাগা, মনোযোগ কমে যাওয়া, বিরক্তি, ক্লান্তি বা অকারণ ক্ষুধা অনুভব হতে পারে। অবশ্য এসবের অনেক কারণ থাকতে পারে, কিন্তু পানি একটি সহজ জায়গা যেখানে সচেতন হওয়া যায়।",
+      "দিনভর চা-কফি খাওয়া মানেই যথেষ্ট পানি নয়। বিশেষ করে গরমে, হাঁটাহাঁটি করলে, বা দীর্ঘসময় কথা বললে পানির প্রয়োজন বাড়তে পারে।",
+      "একটি সহজ নিয়ম রাখতে পারেন: ঘুম থেকে উঠে এক গ্লাস, খাবারের আগে এক গ্লাস, আর কাজের টেবিলে বোতল। বোতল চোখে থাকলে পানি খাওয়া সহজ হয়।",
+      "শরীরের কথা শুনুন। কোনো স্বাস্থ্য সমস্যা থাকলে পানির পরিমাণ নিয়ে চিকিৎসকের পরামর্শ নিন। ছোট অভ্যাস হলেও নিয়মিত পানি খাওয়া শরীর-মন দুটোকেই হালকা রাখতে সাহায্য করে।"
+    ]
+  },
+  {
+    "t": "না বলতে না পারার মূল্য অনেক বেশি",
+    "c": "life",
+    "tm": 4,
+    "r": "Healthy Boundaries",
+    "p": [
+      "না বলতে না পারা প্রথমে ভদ্রতা মনে হয়। সবাই খুশি থাকে, ঝামেলা কম হয়, মানুষ ভালো বলে। কিন্তু দীর্ঘমেয়াদে এর দাম দিতে হয় নিজের সময়, শক্তি ও শান্তি দিয়ে।",
+      "প্রতিবার নিজের সীমা ছাড়িয়ে হ্যাঁ বললে ভেতরে ক্ষোভ জমে। তখন যে কাজটি সাহায্য হিসেবে শুরু হয়েছিল, সেটিই বিরক্তির কারণ হয়ে যায়।",
+      "না বলা মানে সম্পর্ক ভাঙা নয়। বরং স্পষ্ট সীমারেখা সম্পর্ককে পরিষ্কার করে। যেমন বলা যায়, ‘আজ পারছি না’, ‘এটা আমার জন্য কঠিন’, ‘আমি অন্যভাবে সাহায্য করতে পারি।’",
+      "যারা শুধু আপনার হ্যাঁ-কে ভালোবাসে, তারা আপনার মানুষ নয়; তারা আপনার সুবিধাকে ভালোবাসে। সুস্থ সম্পর্ক আপনার না-কেও জায়গা দেয়।",
+      "শুরুতে না বলতে অস্বস্তি লাগবে। কিন্তু প্রতিবার ভদ্রভাবে সীমা জানালে নিজের ওপর আস্থা বাড়বে। নিজের শান্তিকে সবসময় সবার শেষে রাখবেন না।"
+    ]
+  },
+  {
+    "t": "ঘুমানোর আগে মাথায় এত চিন্তা আসে কেন?",
+    "c": "health",
+    "tm": 5,
+    "r": "Sleep Hygiene & Worry Time Technique",
+    "p": [
+      "দিনের বেলায় ব্যস্ততার মধ্যে অনেক চিন্তা চাপা থাকে। রাতে যখন চারপাশ শান্ত হয়, ফোন থামে, কাজ শেষ হয়—তখন সেই চিন্তাগুলো একসঙ্গে মাথায় আসতে শুরু করে।",
+      "ঘুমানোর সময় মস্তিষ্ক সমস্যার সমাধান করতে চায়। আগামীকালের কাজ, পুরোনো কথা, অপমান, টাকা, সম্পর্ক—সব যেন তখনই জরুরি হয়ে ওঠে। ফলে শরীর বিছানায় থাকলেও মন মিটিং রুমে বসে যায়।",
+      "একটি কার্যকর অভ্যাস হলো ঘুমের আগে ‘চিন্তার সময়’ রাখা। রাতে নয়, সন্ধ্যায় দশ মিনিট লিখুন—কী নিয়ে ভাবছি, কাল কোন কাজ করব, কোনটা এখন আমার নিয়ন্ত্রণে নেই।",
+      "বিছানাকে চিন্তার জায়গা না বানিয়ে বিশ্রামের জায়গা বানান। ঘুম না এলে ফোন ধরার বদলে আলো কমিয়ে শান্ত কিছু পড়তে পারেন।",
+      "ঘুমের সমস্যা দীর্ঘদিন চললে বা দৈনন্দিন জীবনকে প্রভাবিত করলে বিশেষজ্ঞের সাহায্য নেওয়া ভালো। ভালো ঘুম শুধু শরীর নয়, আবেগকেও স্থির রাখে।"
+    ]
+  },
+  {
+    "t": "বন্ধুত্বেও সীমারেখা দরকার",
+    "c": "life",
+    "tm": 4,
+    "p": [
+      "বন্ধুত্ব মানে সবসময় পাওয়া যাবে—এমন ধারণা খুব জনপ্রিয়, কিন্তু বাস্তবসম্মত নয়। বন্ধু হলেও মানুষটির নিজের কাজ, পরিবার, ক্লান্তি, ব্যক্তিগত সময় থাকে।",
+      "অনেক বন্ধুত্ব নষ্ট হয় প্রত্যাশা স্পষ্ট না থাকার কারণে। একজন ভাবে, ‘সে তো আমার বন্ধু, বুঝবে।’ অন্যজন ভাবে, ‘আমি কি সবসময় available থাকতে বাধ্য?’ এই অদৃশ্য চাপ দূরত্ব তৈরি করে।",
+      "বন্ধুত্বে সীমারেখা মানে দূরত্ব নয়। বরং বলা যায়, ‘আজ কথা বলার মতো শক্তি নেই, কাল বলি’, বা ‘এই বিষয়ে আমি সাহায্য করতে পারব না।’",
+      "সুস্থ বন্ধু আপনার সীমা শুনে আহত হলেও সেটি সম্মান করার চেষ্টা করবে। আর আপনাকেও তার সীমা সম্মান করতে হবে।",
+      "যে বন্ধুত্বে স্পেস আছে, সেটি দীর্ঘস্থায়ী হয়। কারণ সেখানে ভালোবাসা থাকে, কিন্তু শ্বাস নেওয়ার জায়গাও থাকে।"
+    ]
+  },
+  {
+    "t": "নিজেকে ব্যর্থ মনে হলে কীভাবে আবার শুরু করবেন",
+    "c": "mental",
+    "tm": 5,
+    "r": "Growth Mindset — Carol Dweck",
+    "p": [
+      "কোনো কাজ না হলে, পরীক্ষা খারাপ হলে, সম্পর্ক ভেঙে গেলে বা পরিকল্পনা ব্যর্থ হলে নিজের পরিচয়টাই যেন ব্যর্থ মনে হতে পারে। কিন্তু একটি ঘটনা আপনার পুরো মানুষটাকে সংজ্ঞায়িত করে না।",
+      "ব্যর্থতা কষ্টকর, কিন্তু এটি তথ্যও দেয়। কোথায় প্রস্তুতি কম ছিল, কোন সিদ্ধান্ত ভুল ছিল, কার সাহায্য দরকার ছিল—এসব বোঝার সুযোগ তৈরি করে।",
+      "নিজেকে দোষ দিতে থাকলে শেখা বন্ধ হয়ে যায়। বরং জিজ্ঞেস করুন, ‘এখান থেকে আমি কী শিখলাম?’ এবং ‘পরেরবার একটি ছোট পরিবর্তন কী হতে পারে?’",
+      "আবার শুরু করার জন্য বড় অনুপ্রেরণা দরকার নেই। দরকার একটি ছোট কাজ—একটি ফোন কল, দশ মিনিট পড়া, একটি ইমেইল, একটি হাঁটা। ছোট কাজ আত্মবিশ্বাসকে আবার নড়াচড়া করায়।",
+      "আপনি পিছিয়ে পড়েছেন মানেই শেষ হয়ে যাননি। অনেক সময় জীবনের সবচেয়ে শক্ত মানুষ তৈরি হয় সেই জায়গা থেকে, যেখানে সে একবার ভেঙে গিয়েও আবার শুরু করেছিল।"
+    ]
+  },
+  {
+    "t": "খুব দ্রুত রাগ উঠে গেলে প্রথমে কী করবেন?",
+    "c": "mental",
+    "tm": 4,
+    "r": "Anger Regulation — Pause Technique",
+    "p": [
+      "রাগ ওঠার মুহূর্তে মনে হয় এখনই উত্তর দিতে হবে, এখনই প্রমাণ করতে হবে, এখনই জিততে হবে। কিন্তু রাগের প্রথম ঢেউয়ে বলা কথা অনেক সময় সম্পর্কের সবচেয়ে বেশি ক্ষতি করে।",
+      "রাগ আসা খারাপ নয়। রাগ অনেক সময় জানায়—কিছু একটা অন্যায় লাগছে, সীমা লঙ্ঘন হয়েছে, বা আপনি আঘাত পেয়েছেন। সমস্যা হয় যখন রাগ আমাদের ভাষা ও আচরণ নিয়ন্ত্রণ করে।",
+      "প্রথম কাজ হলো বিরতি। তিনবার ধীরে শ্বাস নিন, পানি খান, বা বলুন, ‘আমি একটু সময় নিয়ে কথা বলব।’ এই ছোট বিরতি মস্তিষ্ককে প্রতিক্রিয়া থেকে সিদ্ধান্তে ফিরিয়ে আনে।",
+      "তারপর নিজের অনুভূতিকে নাম দিন: আমি রাগ করেছি, কারণ আমি অবহেলিত/অসম্মানিত/চাপে পড়েছি। অনুভূতির নাম জানা গেলে কথা বলা সহজ হয়।",
+      "রাগকে চেপে রাখা নয়, নিরাপদভাবে প্রকাশ করা শিখুন। লক্ষ্য যেন মানুষকে আঘাত করা না হয়ে সমস্যাকে বোঝা হয়।"
+    ]
+  },
+  {
+    "t": "নিজের ঘর গোছানো কেন মনও হালকা করে",
+    "c": "life",
+    "tm": 4,
+    "r": "Environmental Psychology",
+    "p": [
+      "ঘর এলোমেলো থাকলে অনেক সময় মনও ভারী লাগে। কাজ শুরু করতে ইচ্ছা করে না, ছোট জিনিস খুঁজতে সময় যায়, আর মাথায় অদৃশ্য চাপ জমে।",
+      "পরিবেশ আমাদের আচরণে প্রভাব ফেলে। টেবিলে কাজের জায়গা পরিষ্কার থাকলে মনোযোগ সহজ হয়। বিছানা গুছানো থাকলে দিনের শুরুতে ছোট একটি সফলতার অনুভূতি আসে।",
+      "ঘর গোছানো মানে একদিনে সবকিছু বদলে ফেলা নয়। শুধু পাঁচ মিনিট একটি জায়গা—টেবিলের ওপর, ব্যাগ, বিছানা, বা রান্নাঘরের একটি তাক।",
+      "যা ব্যবহার করেন না, তা সরিয়ে দিন। যা প্রতিদিন লাগে, তা সহজ জায়গায় রাখুন। জীবন যত সহজ দেখায়, সিদ্ধান্তের চাপ তত কমে।",
+      "ঘর নিখুঁত না হলেও চলবে। লক্ষ্য হলো এমন একটি জায়গা বানানো যেখানে ফিরলে মনে হয়—আমি একটু শ্বাস নিতে পারছি।"
+    ]
+  }
+];
+
+render(true);
+</script>
+</body>
+</html>
